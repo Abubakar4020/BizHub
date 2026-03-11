@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BizHub – Discover & Manage Businesses</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-brand">BizHub</a>
+        <div class="navbar-links">
+          <a href="index.html" class="navbar-link">Home</a>
+          <a href="register.html" class="navbar-link">Register</a>
+          <a href="login.html" class="navbar-link btn-primary">Login</a>
+        </div>
+        <button class="mobile-menu-btn" onclick="document.getElementById('mobileNav').classList.add('active')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation -->
+  <div id="mobileNav" class="mobile-nav">
+    <button onclick="document.getElementById('mobileNav').classList.remove('active')" style="position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;cursor:pointer;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <a href="index.html" class="navbar-link" onclick="document.getElementById('mobileNav').classList.remove('active')">Home</a>
+    <a href="register.html" class="navbar-link" onclick="document.getElementById('mobileNav').classList.remove('active')">Register</a>
+    <a href="login.html" class="navbar-link btn-primary" onclick="document.getElementById('mobileNav').classList.remove('active')">Login</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            Trusted by 10,000+ Businesses
+          </div>
+          <h1 class="hero-title">Discover & Connect<br>with Local Businesses</h1>
+          <p class="hero-subtitle">Find the best services, manage your business, and grow your customer base all in one place.</p>
+          
+          <div class="search-wrapper">
+            <input id="marketSearch" type="text" class="search-input" placeholder="Search for businesses, services...">
+            <button class="search-btn" onclick="renderBusinessGrid()">Search</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Browse Categories</h2>
+          <p class="section-subtitle">Explore businesses by category</p>
+        </div>
+        <div id="categoryGrid" class="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- Businesses Section -->
+    <section class="Businesses-section">
+      <div class="container">
+        <div class="filter-wrapper">
+          <h2 class="section-title">Featured Businesses</h2>
+          <select id="categoryFilter" class="filter-select">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div id="businessGrid" class="businesses-grid"></div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">Ready to Get Started?</h2>
+          <p class="cta-subtitle">Join thousands of business owners growing with BizHub</p>
+          <a href="register.html" class="cta-btn">Create Free Account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">© 2026 BizHub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/data.js"></script>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>

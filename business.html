@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BizHub – Business Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="css/styles.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.3.2/dist/tailwind.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors">
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">BizHub</a>
+      <div class="navbar-menu">
+        <a href="index.html" class="navbar-item">Back to Marketplace</a>
+        <button id="businessDarkMode" class="btn btn-ghost p-2">
+          <i id="businessThemeIcon" class="lucide-moon text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Business Profile -->
+  <main class="min-h-screen flex items-center justify-center py-12 px-4">
+    <div class="card p-8" style="width: 100%; max-width: 560px;">
+      <!-- Business Header -->
+      <div class="flex items-center gap-5 mb-6">
+        <img id="businessLogo" src="https://ui-avatars.com/api/?name=Business&background=2563EB&color=fff&size=128" alt="Business Logo" class="w-20 h-20 rounded-xl object-cover shadow">
+        <div>
+          <span id="businessCategory" class="badge badge-success mb-1"></span>
+          <h1 id="businessName" class="text-2xl font-bold text-primary"></h1>
+          <p id="businessLocation" class="text-muted flex items-center gap-1 mt-1">
+            <i class="lucide-map-pin text-sm"></i>
+          </p>
+        </div>
+      </div>
+      
+      <!-- Description -->
+      <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-2">About</h3>
+        <p id="businessDescription" class="text-secondary"></p>
+      </div>
+      
+      <!-- Services with Smaller 1x1 Boxes -->
+      <div class="mb-8">
+        <h3 class="text-lg font-semibold mb-4">Services Offered</h3>
+        <div id="businessServices" class="services-grid">
+          <!-- Services will be populated here with 1x1 images -->
+        </div>
+      </div>
+      
+      <!-- Book Button -->
+      <button id="bookServiceBtn" class="btn btn-primary btn-lg w-full">
+        <i class="lucide-calendar"></i>
+        Book a Service
+      </button>
+    </div>
+  </main>
+
+  <!-- Booking Modal -->
+  <div id="bookModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Book a Service</span>
+        <button id="closeBookModal" class="btn btn-ghost p-1">
+          <i class="lucide-x text-xl"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="bookServiceForm" class="space-y-5">
+          <div class="form-group">
+            <label class="form-label" for="serviceSelect">Select Service</label>
+            <select id="serviceSelect" name="service" class="form-select" required>
+              <!-- Services will be populated here -->
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="customerName">Your Name</label>
+            <input type="text" id="customerName" name="customerName" class="form-input" placeholder="John Doe" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="customerEmail">Your Email</label>
+            <input type="email" id="customerEmail" name="customerEmail" class="form-input" placeholder="you@example.com" required>
+          </div>
+          
+          <button type="submit" class="btn btn-primary w-full btn-lg">Confirm Booking</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script type="module" src="js/data.js"></script>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>
+
